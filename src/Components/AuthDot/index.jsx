@@ -1,5 +1,5 @@
 import Image from "react-bootstrap/Image";
-import logoImg from "../../Assets/Images/big_penis.png";
+import logoImg from "../../Assets/Images/auth-logo.png";
 import React from "react";
 
 import './auth-dot.scss';

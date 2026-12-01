@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+# 🧰 FUB — Plataforma de "bicos" (front-end React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Front-end de uma plataforma que conecta **quem precisa de um serviço rápido** (contratante) a **quem quer fazer um bico** (prestador). O contratante anuncia vagas, recebe candidatos e fecha contratos. O prestador se candidata, acompanha os bicos solicitados, recebe notificações e avaliações. Foi um projeto em equipe da **FIEC (2022)**, e este repositório tem 100+ commits colaborativos.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React%2018-20232A?logo=react&logoColor=61DAFB)
+![React Router](https://img.shields.io/badge/React%20Router%206-CA4245?logo=reactrouter&logoColor=white)
+![Sass](https://img.shields.io/badge/Sass-CC6699?logo=sass&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20Google-000000?logo=jsonwebtokens&logoColor=white)
 
-In the project directory, you can run:
+## Funcionalidades
 
-### `npm start`
+| Para o contratante | Para o prestador |
+|---|---|
+| Anunciar vaga (`/anunciar`) | Listar vagas e ver detalhes (`/vagas`, `/vagas/mais_info/:id`) |
+| Ver candidatos de uma vaga (`/candidatos/:id`) | Candidatar-se (`/candidatar`) |
+| Contratar e acompanhar contratos | Ver bicos solicitados (`/bicos_solicitados`) e contratos (`/contratado`) |
+| Avaliar o prestador (`/avaliacao`) | Cupons de desconto (`/cupom/:id`) |
+| Notificações (`/notificacoes`) | Perfil e edição de perfil (`/perfil`) |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+O login aceita e-mail e senha ou **conta Google**. O token JWT é decodificado no cliente (`jwt-decode`) e o usuário fica em um **Context** global.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Arquitetura
 
-### `npm test`
+```mermaid
+flowchart LR
+    subgraph Front["FUB React (este repositório)"]
+        R[React Router<br/>páginas em src/Pages] --> C[Componentes<br/>VacancyItem · ContractItem<br/>CouponItem · NotificationItem]
+        R --> UC[(UserContext<br/>+ useReloadLogin)]
+        R --> AX[axios<br/>baseURL /v1/fub]
+    end
+    AX -- "REST + JWT" --> API[("API FUB<br/>/auth · /user · /contract<br/>/coupon · /notification")]
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```mermaid
+sequenceDiagram
+    actor C as Contratante
+    actor P as Prestador
+    participant F as FUB (front)
+    participant A as API
+    C->>F: anuncia vaga
+    F->>A: POST vaga
+    P->>F: candidata-se
+    F->>A: POST candidatura
+    A-->>C: notificação
+    C->>F: escolhe candidato
+    F->>A: cria contrato
+    A-->>P: notificação "contratado"
+    C->>F: avalia o serviço
+```
 
-### `npm run build`
+## Estrutura
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── Pages/        # uma pasta por tela (Home, Vagas, Anunciar, Candidatos, Contratado, Cupom, Perfil…)
+├── Components/   # cards reutilizáveis (vaga, contrato, cupom, notificação, candidato)
+├── Contexts/     # UserContext (usuário logado)
+├── Hooks/        # useReloadLogin (reidrata a sessão a partir do token)
+├── Services/     # instâncias do axios (baseURL da API)
+└── Assets/       # imagens
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Como executar
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm start          # http://localhost:3000
+```
 
-### `npm run eject`
+> A API original ficava hospedada no Heroku, que não está mais disponível. As telas abrem, mas as chamadas à API precisam de um back-end rodando no endereço configurado em `baseURL` nos arquivos de `src/Services/`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Equipe
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[Mateus Monteiro](https://github.com/Mateus-Oliveira-Monteiro) · Leonardo · Vinicius Simizu · Vinicius Bortolotti

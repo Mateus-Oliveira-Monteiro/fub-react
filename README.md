@@ -1,6 +1,6 @@
-# 🧰 FUB — Plataforma de "bicos" (front-end React)
+# 🧰 FUB — Gig-work platform (React front end)
 
-Front-end de uma plataforma que conecta **quem precisa de um serviço rápido** (contratante) a **quem quer fazer um bico** (prestador). O contratante anuncia vagas, recebe candidatos e fecha contratos. O prestador se candidata, acompanha os bicos solicitados, recebe notificações e avaliações. Foi um projeto em equipe da **FIEC (2022)**, e este repositório tem 100+ commits colaborativos.
+Front end of a platform that connects **people who need a quick job done** (clients) with **people looking for gig work** (workers). Clients post job openings, receive applicants and close contracts. Workers apply, track the gigs they requested and receive notifications and ratings. It was a team project at **FIEC (2022)**, and this repository has 100+ collaborative commits.
 
 ![React](https://img.shields.io/badge/React%2018-20232A?logo=react&logoColor=61DAFB)
 ![React Router](https://img.shields.io/badge/React%20Router%206-CA4245?logo=reactrouter&logoColor=white)
@@ -8,68 +8,68 @@ Front-end de uma plataforma que conecta **quem precisa de um serviço rápido** 
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 ![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20Google-000000?logo=jsonwebtokens&logoColor=white)
 
-## Funcionalidades
+## Features
 
-| Para o contratante | Para o prestador |
+| For clients | For workers |
 |---|---|
-| Anunciar vaga (`/anunciar`) | Listar vagas e ver detalhes (`/vagas`, `/vagas/mais_info/:id`) |
-| Ver candidatos de uma vaga (`/candidatos/:id`) | Candidatar-se (`/candidatar`) |
-| Contratar e acompanhar contratos | Ver bicos solicitados (`/bicos_solicitados`) e contratos (`/contratado`) |
-| Avaliar o prestador (`/avaliacao`) | Cupons de desconto (`/cupom/:id`) |
-| Notificações (`/notificacoes`) | Perfil e edição de perfil (`/perfil`) |
+| Post a job opening (`/anunciar`) | Browse openings and see details (`/vagas`, `/vagas/mais_info/:id`) |
+| See an opening's applicants (`/candidatos/:id`) | Apply (`/candidatar`) |
+| Hire and track contracts | See requested gigs (`/bicos_solicitados`) and contracts (`/contratado`) |
+| Rate the worker (`/avaliacao`) | Discount coupons (`/cupom/:id`) |
+| Notifications (`/notificacoes`) | Profile and profile editing (`/perfil`) |
 
-O login aceita e-mail e senha ou **conta Google**. O token JWT é decodificado no cliente (`jwt-decode`) e o usuário fica em um **Context** global.
+Login accepts email and password or a **Google account**. The JWT is decoded on the client (`jwt-decode`) and the user is stored in a global **Context**.
 
-## Arquitetura
+## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Front["FUB React (este repositório)"]
-        R[React Router<br/>páginas em src/Pages] --> C[Componentes<br/>VacancyItem · ContractItem<br/>CouponItem · NotificationItem]
+    subgraph Front["FUB React (this repository)"]
+        R[React Router<br/>pages in src/Pages] --> C[Components<br/>VacancyItem · ContractItem<br/>CouponItem · NotificationItem]
         R --> UC[(UserContext<br/>+ useReloadLogin)]
         R --> AX[axios<br/>baseURL /v1/fub]
     end
-    AX -- "REST + JWT" --> API[("API FUB<br/>/auth · /user · /contract<br/>/coupon · /notification")]
+    AX -- "REST + JWT" --> API[("FUB API<br/>/auth · /user · /contract<br/>/coupon · /notification")]
 ```
 
 ```mermaid
 sequenceDiagram
-    actor C as Contratante
-    actor P as Prestador
+    actor C as Client
+    actor P as Worker
     participant F as FUB (front)
     participant A as API
-    C->>F: anuncia vaga
-    F->>A: POST vaga
-    P->>F: candidata-se
-    F->>A: POST candidatura
-    A-->>C: notificação
-    C->>F: escolhe candidato
-    F->>A: cria contrato
-    A-->>P: notificação "contratado"
-    C->>F: avalia o serviço
+    C->>F: posts an opening
+    F->>A: POST opening
+    P->>F: applies
+    F->>A: POST application
+    A-->>C: notification
+    C->>F: picks an applicant
+    F->>A: creates contract
+    A-->>P: "hired" notification
+    C->>F: rates the service
 ```
 
-## Estrutura
+## Structure
 
 ```
 src/
-├── Pages/        # uma pasta por tela (Home, Vagas, Anunciar, Candidatos, Contratado, Cupom, Perfil…)
-├── Components/   # cards reutilizáveis (vaga, contrato, cupom, notificação, candidato)
-├── Contexts/     # UserContext (usuário logado)
-├── Hooks/        # useReloadLogin (reidrata a sessão a partir do token)
-├── Services/     # instâncias do axios (baseURL da API)
-└── Assets/       # imagens
+├── Pages/        # one folder per screen (Home, Vagas, Anunciar, Candidatos, Contratado, Cupom, Perfil…)
+├── Components/   # reusable cards (opening, contract, coupon, notification, applicant)
+├── Contexts/     # UserContext (logged-in user)
+├── Hooks/        # useReloadLogin (restores the session from the token)
+├── Services/     # axios instances (API baseURL)
+└── Assets/       # images
 ```
 
-## Como executar
+## How to run
 
 ```bash
 npm install
 npm start          # http://localhost:3000
 ```
 
-> A API original ficava hospedada no Heroku, que não está mais disponível. As telas abrem, mas as chamadas à API precisam de um back-end rodando no endereço configurado em `baseURL` nos arquivos de `src/Services/`.
+> The original API was hosted on Heroku, which is no longer available. The screens load, but API calls need a back end running at the address set in `baseURL` in the files under `src/Services/`.
 
-## Equipe
+## Team
 
 [Mateus Monteiro](https://github.com/Mateus-Oliveira-Monteiro) · Leonardo · Vinicius Simizu · Vinicius Bortolotti

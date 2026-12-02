@@ -68,7 +68,7 @@ npm install
 npm start          # http://localhost:3000
 ```
 
-> The original API was hosted on Heroku, which is no longer available. The screens load, but API calls need a back end running at the address set in `baseURL` in the files under `src/Services/`.
+> **Project status: offline.** The original API was hosted on Heroku and is no longer available, and the front end is not deployed anywhere. The screens load locally, but API calls need a back end running at the address set in `baseURL` in the files under `src/Services/`.
 
 ## Team
 
